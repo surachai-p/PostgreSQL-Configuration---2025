@@ -188,30 +188,38 @@ docker exec postgres-config nproc
 docker exec postgres-config df -h
 ```
 ### บันทึกผลการทดลอง
-```
+''
 1. อธิบายหน้าที่คำสั่ง docker exec postgres-config free, docker exec postgres-config df
+"ใช้ในการเช็คram ของเราว่ามีพื้นที่่ buffer cache เท่าไร แล้วพื้นที่ free space ของเราเหลือเท่าไร"
 2. option -h ในคำสั่งมีผลอย่างไร
+ใช้เพื่อ กำหนด hostname ของ container ถ้าไม่ใส่ Docker จะตั้ง hostname ให้ตามชื่อ container หรือ container ID
 3. docker exec postgres-config nproc  แสดงค่าผลลัพธ์อย่างไร
-```
+<img width="371" height="37" alt="image" src="https://github.com/user-attachments/assets/01672761-e2a4-4010-a78f-816d842a9825" />
+
+''
+
 #### 1.2 เชื่อมต่อและตรวจสอบสถานะปัจจุบัน
 ```bash
 docker exec -it postgres-config psql -U postgres
-```
-
 ```sql
 -- ตรวจสอบเวอร์ชัน
 SELECT version();
-
+```
 -- ดูตำแหน่งไฟล์ configuration
 SHOW config_file;
 SHOW hba_file;
 SHOW data_directory;
 
 ### บันทึกผลการทดลอง
-```
+
 1. ตำแหน่งที่อยู่ของไฟล์ configuration อยู่ที่ตำแหน่งใด
+<img width="306" height="94" alt="image" src="https://github.com/user-attachments/assets/45f87173-230a-4587-b16f-bb53aaa94e86" />
+
 2. ตำแหน่งที่อยู่ของไฟล์ data อยู่ที่ตำแหน่งใด
-```
+<img width="243" height="89" alt="image" src="https://github.com/user-attachments/assets/74bcefb8-aebc-450f-b8e1-3198df543967" />
+
+''
+
 -- ตรวจสอบการตั้งค่าปัจจุบัน
 SELECT name, setting, unit, category, short_desc 
 FROM pg_settings 
@@ -219,11 +227,14 @@ WHERE name IN (
     'shared_buffers', 'work_mem', 'maintenance_work_mem',
     'wal_buffers', 'effective_cache_size', 'max_connections'
 );
-```
+
 ### บันทึกผลการทดลอง
-```
-บันทึกรูปผลของ configuration ทั้ง 6 ค่า 
-```
+
+บันทึกรูปผลของ configuration ทั้ง 6 ค่า
+
+<img width="698" height="98" alt="image" src="https://github.com/user-attachments/assets/51239fb4-4b93-49fd-bc03-4e6aba20e4ee" />
+
+``
 
 ### Step 2: การปรับแต่งพารามิเตอร์แบบค่อยเป็นค่อยไป
 
@@ -238,7 +249,11 @@ WHERE name = 'shared_buffers';
 ```
 1.รูปผลการรันคำสั่ง
 2. ค่า  shared_buffers มีการกำหนดค่าไว้เท่าไหร่ (ใช้ setting X unit)
+<img width="619" height="104" alt="image" src="https://github.com/user-attachments/assets/8c8ad117-b18d-499c-9ede-059466462b0c" />
+
 3. ค่า  pending_restart ในผลการทดลองมีค่าเป็นอย่างไร และมีความหมายอย่างไร
+shared_buffers ในภาพที่ค่า pending_restart เป็น f แสดงว่าค่าที่ตั้งไว้ไม่ได้ถูกเปลี่ยนแปลงในการตั้งค่าปัจจุบันหรือถ้ามีการเปลี่ยนแปลงเกิดขึ้นการเปลี่ยนแปลงนั้นไม่ได้ต้องการการรีสตาร์ทเพื่อทำให้มีผล
+
 ```
 -- คำนวณและตั้งค่าใหม่
 -- สำหรับระบบ 2GB: 512MB (25%)
@@ -255,9 +270,13 @@ WHERE name = 'shared_buffers';
 docker exec -it -u postgres postgres-config pg_ctl restart -D /var/lib/postgresql/data -m fast
 
 ### ผลการทดลอง
-```
+``
 รูปผลการเปลี่ยนแปลงค่า pending_restart
+<img width="605" height="107" alt="image" src="https://github.com/user-attachments/assets/3505b63a-8926-4f5a-b453-925ba28557bf" />
+
 รูปหลังจาก restart postgres
+<img width="610" height="50" alt="image" src="https://github.com/user-attachments/assets/c0548926-c94a-451f-ab15-712c409e2899" />
+<img width="563" height="48" alt="image" src="https://github.com/user-attachments/assets/ab46f056-ed6d-4b44-8fe4-a2d5a69a4a9e" />
 
 ```
 
@@ -280,8 +299,10 @@ FROM pg_settings
 WHERE name = 'work_mem';
 ```
 ### ผลการทดลอง
-```
+``
 รูปผลการเปลี่ยนแปลงค่า work_mem
+<img width="373" height="150" alt="image" src="https://github.com/user-attachments/assets/8fc4ab1d-735f-4e3e-bb6a-e72422d6ceb1" />
+
 ```
 
 #### 3.3 ปรับแต่ง Maintenance Work Memory
@@ -297,8 +318,10 @@ SELECT pg_reload_conf();
 SHOW maintenance_work_mem;
 ```
 ### ผลการทดลอง
-```
+``
 รูปผลการเปลี่ยนแปลงค่า maintenance_work_mem
+<img width="318" height="102" alt="image" src="https://github.com/user-attachments/assets/7a6fbb06-1414-4d2d-99f3-ad95251f9241" />
+
 ```
 
 #### 3.4 ปรับแต่ง WAL Buffers
@@ -322,8 +345,10 @@ docker exec -it postgres-config psql -U postgres
 SHOW wal_buffers;
 ```
 ### ผลการทดลอง
-```
+``
 รูปผลการเปลี่ยนแปลงค่า wal_buffers
+<img width="237" height="109" alt="image" src="https://github.com/user-attachments/assets/7444e603-92af-4120-bc46-56878a9edcd6" />
+
 ```
 
 #### 3.5 ปรับแต่ง Effective Cache Size
@@ -339,8 +364,10 @@ SELECT pg_reload_conf();
 SHOW effective_cache_size;
 ```
 ### ผลการทดลอง
-```
+``
 รูปผลการเปลี่ยนแปลงค่า effective_cache_size
+<img width="314" height="111" alt="image" src="https://github.com/user-attachments/assets/919383c5-2d0c-4db8-826e-58e58f45fc9a" />
+
 ```
 
 ### Step 4: ตรวจสอบผล
@@ -368,8 +395,12 @@ WHERE name IN (
 ORDER BY name;
 ```
 ### ผลการทดลอง
-```
+<img width="489" height="90" alt="image" src="https://github.com/user-attachments/assets/c3b691d0-5113-40d8-88ed-ce3eadf95757" />
+
+``
 รูปผลการลัพธ์การตั้งค่า
+<img width="489" height="90" alt="image" src="https://github.com/user-attachments/assets/39acb2fb-1493-483d-86af-29f5e8754ac0" />
+
 ```
 
 ### Step 5: การสร้างและทดสอบ Workload
@@ -412,10 +443,15 @@ ORDER BY data
 LIMIT 1000;
 ```
 ### ผลการทดลอง
-```
+``
 1. คำสั่ง EXPLAIN(ANALYZE,BUFFERS) คืออะไร 
+เป็นคำสั่งใน PostgreSQL ที่ใช้สำหรับ วิเคราะห์ประสิทธิภาพการทำงานของคำสั่ง SQL ครับ โดยจะบอกรายละเอียดอย่างละเอียดว่าฐานข้อมูลมีการประมวลผลคำสั่งนั้นๆ อย่างไรและใช้ทรัพยากรอะไรบ้าง
+ANALYZE: จะรันคำสั่ง SQL จริงๆ เพื่อเก็บข้อมูลสถิติที่เกิดขึ้นจริง เช่น จำนวนแถวที่อ่านมา และเวลาที่ใช้ในการประมวลผล
+BUFFERS: จะแสดงข้อมูลการใช้งานหน่วยความจำ (memory) และดิสก์ (disk) อย่างละเอียด เช่น จำนวนบล็อกข้อมูลที่ดึงจากแคช (shared buffers) หรือจำนวนบล็อกข้อมูลที่ต้องอ่านจากดิสก์โดยตรง
 2. รูปผลการรัน
+<img width="1022" height="205" alt="image" src="https://github.com/user-attachments/assets/693e7b47-b409-494d-a32a-d8b97a52031a" />
 3. อธิบายผลลัพธ์ที่ได้
+ผลลัพธ์นี้บอกว่าฐานข้อมูลใช้การ ประมวลผลแบบขนาน (Parallel) เพื่อเรียงข้อมูลและดึงผลลัพธ์ออกมาระบบใช้ 2 ตัวช่วย (Workers) ทำงานพร้อมกันขั้นตอนการเรียงข้อมูลใช้เวลาประมาณ 665 มิลลิวินาที และดึงข้อมูลจากแคชในหน่วยความจำไป 5,133 บล็อก ซึ่งถือว่าทำงานได้รวดเร็วและมีประสิทธิภาพครับ
 ```
 ```sql
 -- ทดสอบ Hash operation
