@@ -187,12 +187,30 @@ docker exec postgres-config nproc
 # ตรวจสอบ disk space
 docker exec postgres-config df -h
 ```
+
 ### บันทึกผลการทดลอง
-```
+
 1. อธิบายหน้าที่คำสั่ง docker exec postgres-config free, docker exec postgres-config df
+
+docker exec postgres-config free คือ รันคำสั่ง free ภายใน containr เพื่อดูการใช้หน่วยความจำของ container นั้น ๆ
+docker exec postgres-config df คือ ตรวจสอบการใช้พื้นที่ดิสก์ที่ container มองเห็น
+
+
 2. option -h ในคำสั่งมีผลอย่างไร
+
+
+<img width="986" height="212" alt="image" src="https://github.com/user-attachments/assets/eb8ff75d-2520-473b-af44-837c081beea2" />
+
+
+
+
 3. docker exec postgres-config nproc  แสดงค่าผลลัพธ์อย่างไร
-```
+
+
+จำนวน CPU cores ที่ container ใช้งานได้8
+
+
+
 #### 1.2 เชื่อมต่อและตรวจสอบสถานะปัจจุบัน
 ```bash
 docker exec -it postgres-config psql -U postgres
@@ -206,12 +224,21 @@ SELECT version();
 SHOW config_file;
 SHOW hba_file;
 SHOW data_directory;
-
+ ```
 ### บันทึกผลการทดลอง
-```
+
 1. ตำแหน่งที่อยู่ของไฟล์ configuration อยู่ที่ตำแหน่งใด
+
+
+<img width="425" height="217" alt="image" src="https://github.com/user-attachments/assets/9999f8ae-43a3-499c-81df-71d7e0d6e0e8" />
+
 2. ตำแหน่งที่อยู่ของไฟล์ data อยู่ที่ตำแหน่งใด
-```
+
+<img width="257" height="107" alt="image" src="https://github.com/user-attachments/assets/d24cfb15-963b-4bac-a817-a42524b7ea8a" />
+
+
+
+ ```
 -- ตรวจสอบการตั้งค่าปัจจุบัน
 SELECT name, setting, unit, category, short_desc 
 FROM pg_settings 
@@ -221,9 +248,14 @@ WHERE name IN (
 );
 ```
 ### บันทึกผลการทดลอง
-```
-บันทึกรูปผลของ configuration ทั้ง 6 ค่า 
-```
+
+บันทึกรูปผลของ configuration ทั้ง 6 ค่า
+
+
+
+<img width="1393" height="362" alt="image" src="https://github.com/user-attachments/assets/7562f3d0-4f19-4ac6-80fb-9e9b50907637" />
+
+
 
 ### Step 2: การปรับแต่งพารามิเตอร์แบบค่อยเป็นค่อยไป
 
@@ -237,8 +269,21 @@ WHERE name = 'shared_buffers';
 ### ผลการทดลอง
 ```
 1.รูปผลการรันคำสั่ง
+
+
+
+<img width="732" height="300" alt="image" src="https://github.com/user-attachments/assets/c5a433cf-634f-4f2b-860d-c6f59b6efd15" />
+
+
+
 2. ค่า  shared_buffers มีการกำหนดค่าไว้เท่าไหร่ (ใช้ setting X unit)
+
+Setting = 16384  unit = 8kB     16384 × 8 kB = 131,072 kB ≈ 128 MB
+
 3. ค่า  pending_restart ในผลการทดลองมีค่าเป็นอย่างไร และมีความหมายอย่างไร
+
+f (false) ความหมายไม่จำเป็นต้องรีสตาร์ทเซิร์ฟเวอร์ เพื่อให้การตั้งค่านี้มีผล
+
 ```
 -- คำนวณและตั้งค่าใหม่
 -- สำหรับระบบ 2GB: 512MB (25%)
@@ -255,11 +300,18 @@ WHERE name = 'shared_buffers';
 docker exec -it -u postgres postgres-config pg_ctl restart -D /var/lib/postgresql/data -m fast
 
 ### ผลการทดลอง
-```
+
 รูปผลการเปลี่ยนแปลงค่า pending_restart
+
+
+<img width="712" height="277" alt="image" src="https://github.com/user-attachments/assets/e2e10ca6-f87b-4f50-8768-ba2d88338265" />
+
 รูปหลังจาก restart postgres
 
-```
+<img width="1057" height="136" alt="image" src="https://github.com/user-attachments/assets/fb633598-5205-4ff5-9605-6f9852cbd578" />
+
+
+
 
 #### 2.2 ปรับแต่ง Work Memory (ไม่ต้อง restart)
 ```sql
@@ -280,9 +332,13 @@ FROM pg_settings
 WHERE name = 'work_mem';
 ```
 ### ผลการทดลอง
-```
+
 รูปผลการเปลี่ยนแปลงค่า work_mem
-```
+
+
+<img width="452" height="182" alt="image" src="https://github.com/user-attachments/assets/89d18002-27e3-4476-ac54-18fe2ba379cb" />
+
+
 
 #### 3.3 ปรับแต่ง Maintenance Work Memory
 ```sql
@@ -297,9 +353,13 @@ SELECT pg_reload_conf();
 SHOW maintenance_work_mem;
 ```
 ### ผลการทดลอง
-```
+
 รูปผลการเปลี่ยนแปลงค่า maintenance_work_mem
-```
+
+
+<img width="557" height="402" alt="image" src="https://github.com/user-attachments/assets/b2ad4062-178a-468f-9012-03f9675b7199" />
+
+
 
 #### 3.4 ปรับแต่ง WAL Buffers
 ```sql
@@ -322,9 +382,13 @@ docker exec -it postgres-config psql -U postgres
 SHOW wal_buffers;
 ```
 ### ผลการทดลอง
-```
+
 รูปผลการเปลี่ยนแปลงค่า wal_buffers
-```
+
+
+<img width="1022" height="302" alt="image" src="https://github.com/user-attachments/assets/2826b695-bf5c-4823-ace3-70074e15b183" />
+
+
 
 #### 3.5 ปรับแต่ง Effective Cache Size
 ```sql
