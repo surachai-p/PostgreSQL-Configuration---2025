@@ -224,7 +224,7 @@ SELECT version();
 SHOW config_file;
 SHOW hba_file;
 SHOW data_directory;
-
+ ```
 ### บันทึกผลการทดลอง
 
 1. ตำแหน่งที่อยู่ของไฟล์ configuration อยู่ที่ตำแหน่งใด
@@ -238,7 +238,7 @@ SHOW data_directory;
 
 
 
-
+ ```
 -- ตรวจสอบการตั้งค่าปัจจุบัน
 SELECT name, setting, unit, category, short_desc 
 FROM pg_settings 
