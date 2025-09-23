@@ -382,9 +382,13 @@ docker exec -it postgres-config psql -U postgres
 SHOW wal_buffers;
 ```
 ### ผลการทดลอง
-```
+
 รูปผลการเปลี่ยนแปลงค่า wal_buffers
-```
+
+
+<img width="1022" height="302" alt="image" src="https://github.com/user-attachments/assets/2826b695-bf5c-4823-ace3-70074e15b183" />
+
+
 
 #### 3.5 ปรับแต่ง Effective Cache Size
 ```sql
