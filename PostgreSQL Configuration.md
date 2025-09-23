@@ -248,9 +248,14 @@ WHERE name IN (
 );
 ```
 ### บันทึกผลการทดลอง
-```
-บันทึกรูปผลของ configuration ทั้ง 6 ค่า 
-```
+
+บันทึกรูปผลของ configuration ทั้ง 6 ค่า
+
+
+
+<img width="1393" height="362" alt="image" src="https://github.com/user-attachments/assets/7562f3d0-4f19-4ac6-80fb-9e9b50907637" />
+
+
 
 ### Step 2: การปรับแต่งพารามิเตอร์แบบค่อยเป็นค่อยไป
 
