@@ -186,7 +186,7 @@ docker exec postgres-config nproc
 
 # ตรวจสอบ disk space
 docker exec postgres-config df -h
-
+```
 
 ### บันทึกผลการทดลอง
 
