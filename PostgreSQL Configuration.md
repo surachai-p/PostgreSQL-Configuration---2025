@@ -190,8 +190,23 @@ docker exec postgres-config df -h
 ### บันทึกผลการทดลอง
 ```
 1. อธิบายหน้าที่คำสั่ง docker exec postgres-config free, docker exec postgres-config df
+
+docker exec postgres-config free คือ รันคำสั่ง free ภายใน containr เพื่อดูการใช้หน่วยความจำของ container นั้น ๆ
+docker exec postgres-config df คือ ตรวจสอบการใช้พื้นที่ดิสก์ที่ container มองเห็น
+
+
 2. option -h ในคำสั่งมีผลอย่างไร
+
+
+<img width="986" height="212" alt="image" src="https://github.com/user-attachments/assets/eb8ff75d-2520-473b-af44-837c081beea2" />
+
+
+
+
 3. docker exec postgres-config nproc  แสดงค่าผลลัพธ์อย่างไร
+
+
+จำนวน CPU cores ที่ container ใช้งานได้8
 ```
 #### 1.2 เชื่อมต่อและตรวจสอบสถานะปัจจุบัน
 ```bash
