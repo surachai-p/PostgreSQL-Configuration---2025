@@ -226,10 +226,19 @@ SHOW hba_file;
 SHOW data_directory;
 
 ### บันทึกผลการทดลอง
-```
+
 1. ตำแหน่งที่อยู่ของไฟล์ configuration อยู่ที่ตำแหน่งใด
+
+
+<img width="425" height="217" alt="image" src="https://github.com/user-attachments/assets/9999f8ae-43a3-499c-81df-71d7e0d6e0e8" />
+
 2. ตำแหน่งที่อยู่ของไฟล์ data อยู่ที่ตำแหน่งใด
-```
+
+<img width="257" height="107" alt="image" src="https://github.com/user-attachments/assets/d24cfb15-963b-4bac-a817-a42524b7ea8a" />
+
+
+
+
 -- ตรวจสอบการตั้งค่าปัจจุบัน
 SELECT name, setting, unit, category, short_desc 
 FROM pg_settings 
