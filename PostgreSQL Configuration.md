@@ -300,11 +300,18 @@ WHERE name = 'shared_buffers';
 docker exec -it -u postgres postgres-config pg_ctl restart -D /var/lib/postgresql/data -m fast
 
 ### ผลการทดลอง
-```
+
 รูปผลการเปลี่ยนแปลงค่า pending_restart
+
+
+<img width="712" height="277" alt="image" src="https://github.com/user-attachments/assets/e2e10ca6-f87b-4f50-8768-ba2d88338265" />
+
 รูปหลังจาก restart postgres
 
-```
+<img width="1057" height="136" alt="image" src="https://github.com/user-attachments/assets/fb633598-5205-4ff5-9605-6f9852cbd578" />
+
+
+
 
 #### 2.2 ปรับแต่ง Work Memory (ไม่ต้อง restart)
 ```sql
@@ -325,9 +332,13 @@ FROM pg_settings
 WHERE name = 'work_mem';
 ```
 ### ผลการทดลอง
-```
+
 รูปผลการเปลี่ยนแปลงค่า work_mem
-```
+
+
+<img width="452" height="182" alt="image" src="https://github.com/user-attachments/assets/89d18002-27e3-4476-ac54-18fe2ba379cb" />
+
+
 
 #### 3.3 ปรับแต่ง Maintenance Work Memory
 ```sql
@@ -342,9 +353,13 @@ SELECT pg_reload_conf();
 SHOW maintenance_work_mem;
 ```
 ### ผลการทดลอง
-```
+
 รูปผลการเปลี่ยนแปลงค่า maintenance_work_mem
-```
+
+
+<img width="557" height="402" alt="image" src="https://github.com/user-attachments/assets/b2ad4062-178a-468f-9012-03f9675b7199" />
+
+
 
 #### 3.4 ปรับแต่ง WAL Buffers
 ```sql
