@@ -267,11 +267,23 @@ FROM pg_settings
 WHERE name = 'shared_buffers';
 
 ### ผลการทดลอง
-```
+
 1.รูปผลการรันคำสั่ง
+
+
+
+<img width="732" height="300" alt="image" src="https://github.com/user-attachments/assets/c5a433cf-634f-4f2b-860d-c6f59b6efd15" />
+
+
+
 2. ค่า  shared_buffers มีการกำหนดค่าไว้เท่าไหร่ (ใช้ setting X unit)
+
+Setting = 16384  unit = 8kB     16384 × 8 kB = 131,072 kB ≈ 128 MB
+
 3. ค่า  pending_restart ในผลการทดลองมีค่าเป็นอย่างไร และมีความหมายอย่างไร
-```
+
+f (false) ความหมายไม่จำเป็นต้องรีสตาร์ทเซิร์ฟเวอร์ เพื่อให้การตั้งค่านี้มีผล
+
 -- คำนวณและตั้งค่าใหม่
 -- สำหรับระบบ 2GB: 512MB (25%)
 ALTER SYSTEM SET shared_buffers = '512MB';
