@@ -188,7 +188,7 @@ docker exec postgres-config nproc
 docker exec postgres-config df -h
 ```
 ### บันทึกผลการทดลอง
-```
+
 <img width="1898" height="969" alt="image" src="https://github.com/user-attachments/assets/f63a631a-5feb-49c5-8709-25538509f452" />
 
 1. อธิบายหน้าที่คำสั่ง docker exec postgres-config free, docker exec postgres-config df
@@ -217,7 +217,7 @@ SHOW hba_file;
 SHOW data_directory;
 
 ### บันทึกผลการทดลอง
-```
+
 <img width="1906" height="1049" alt="image" src="https://github.com/user-attachments/assets/8145a831-2983-43d3-ae65-7e7859031f96" />
 
 1. ตำแหน่งที่อยู่ของไฟล์ configuration อยู่ที่ตำแหน่งใด
@@ -279,7 +279,7 @@ WHERE name = 'shared_buffers';
 docker exec -it -u postgres postgres-config pg_ctl restart -D /var/lib/postgresql/data -m fast
 
 ### ผลการทดลอง
-```
+
 รูปผลการเปลี่ยนแปลงค่า pending_restart
 <img width="646" height="145" alt="image" src="https://github.com/user-attachments/assets/03f951b8-92f4-425f-a497-ad7041516103" />
 
@@ -287,7 +287,7 @@ docker exec -it -u postgres postgres-config pg_ctl restart -D /var/lib/postgresq
 <img width="647" height="208" alt="image" src="https://github.com/user-attachments/assets/71eb8ba5-3339-485e-8dd9-280414343c50" />
 
 
-```
+
 
 #### 2.2 ปรับแต่ง Work Memory (ไม่ต้อง restart)
 ```sql
@@ -308,11 +308,11 @@ FROM pg_settings
 WHERE name = 'work_mem';
 ```
 ### ผลการทดลอง
-```
+
 รูปผลการเปลี่ยนแปลงค่า work_mem
 <img width="535" height="159" alt="image" src="https://github.com/user-attachments/assets/b24d0a74-be8a-4d42-9744-be3a74b0aa67" />
 
-```
+
 
 #### 3.3 ปรับแต่ง Maintenance Work Memory
 ```sql
@@ -327,11 +327,11 @@ SELECT pg_reload_conf();
 SHOW maintenance_work_mem;
 ```
 ### ผลการทดลอง
-```
+
 รูปผลการเปลี่ยนแปลงค่า maintenance_work_mem
 <img width="494" height="357" alt="image" src="https://github.com/user-attachments/assets/736b3de9-1805-43b4-8fa6-bfdd58246c08" />
 
-```
+
 
 #### 3.4 ปรับแต่ง WAL Buffers
 ```sql
@@ -354,11 +354,11 @@ docker exec -it postgres-config psql -U postgres
 SHOW wal_buffers;
 ```
 ### ผลการทดลอง
-```
+
 รูปผลการเปลี่ยนแปลงค่า wal_buffers
 <img width="359" height="109" alt="image" src="https://github.com/user-attachments/assets/ca6875f2-a04e-4bd6-8eba-0d32228a6473" />
 
-```
+
 
 #### 3.5 ปรับแต่ง Effective Cache Size
 ```sql
@@ -373,11 +373,11 @@ SELECT pg_reload_conf();
 SHOW effective_cache_size;
 ```
 ### ผลการทดลอง
-```
+
 รูปผลการเปลี่ยนแปลงค่า effective_cache_size
 <img width="400" height="105" alt="image" src="https://github.com/user-attachments/assets/774ab976-db27-4f3e-9d7d-af4573e74af4" />
 
-```
+
 
 ### Step 4: ตรวจสอบผล
 
@@ -452,7 +452,7 @@ LIMIT 1000;
 ### ผลการทดลอง
 <img width="963" height="243" alt="image" src="https://github.com/user-attachments/assets/62e87136-c807-4fde-9995-5183f93cd657" />
 
-```
+
 1. คำสั่ง EXPLAIN(ANALYZE,BUFFERS) คืออะไร
 สั่งให้ PostgreSQL บอกว่า query ทำงานยังไง ใช้เวลาเท่าไหร่ ใช้หน่วยความจำตรงไหน
 2. รูปผลการรัน
@@ -477,7 +477,7 @@ LIMIT 100;
 ```
 
 ### ผลการทดลอง
-```
+
 1. รูปผลการรัน
 <img width="949" height="253" alt="image" src="https://github.com/user-attachments/assets/26ea9e6f-6247-4ed9-8727-448746421e9f" />
 
@@ -514,7 +514,7 @@ DELETE FROM large_table WHERE id % 10 = 0;
 VACUUM (ANALYZE, VERBOSE) large_table;
 ```
 ### ผลการทดลอง
-```
+
 1. รูปผลการทดลอง จากคำสั่ง VACUUM (ANALYZE, VERBOSE) large_table;
 <img width="1280" height="741" alt="image" src="https://github.com/user-attachments/assets/9b96e991-8b97-4a16-8446-940924b982c1" />
 
@@ -569,7 +569,7 @@ SELECT
 FROM get_memory_usage();
 ```
 ### ผลการทดลอง
-```
+
 รูปผลการทดลอง
 ใช้ memory น้อยมากเมื่อเทียบกับ 2GB
 
@@ -607,9 +607,9 @@ SELECT datname,
        ROUND((blks_hit::decimal / (blks_read + blks_hit)) * 100, 2) as hit_ratio_percent
 FROM pg_stat_database 
 WHERE datname = current_database();
-```
+
 ### ผลการทดลอง
-```
+
 1. รูปผลการทดลอง
 <img width="669" height="98" alt="image" src="https://github.com/user-attachments/assets/7f20d021-c946-4619-83ba-a159d39109ab" />
 
@@ -621,7 +621,7 @@ PostgreSQL ใช้ cache ได้เต็มที่ → query เร็ว
 
 
 
-```
+
 
 #### 6.4 ดู Table ที่มี Disk I/O มาก
 ```sql
@@ -639,7 +639,7 @@ ORDER BY heap_blks_read DESC
 LIMIT 10;
 ```
 ### ผลการทดลอง
-```
+
 1. รูปผลการทดลอง
 <img width="887" height="51" alt="image" src="https://github.com/user-attachments/assets/30a89827-757c-4489-beae-64d2802bea22" />
 
@@ -657,13 +657,13 @@ WHERE name LIKE '%autovacuum%'
 ORDER BY name;
 ```
 ### ผลการทดลอง
-```
+
 1. รูปผลการทดลอง
 <img width="1395" height="300" alt="image" src="https://github.com/user-attachments/assets/1d8d467b-160b-43ce-b876-b89a45b2603a" />
 
 2. อธิบายค่าต่าง ๆ ที่มีความสำคัญ
 ระบบ autovacuum ทำงานอยู่ และตั้งค่าไว้ค่อนข้างเบา เหมาะกับ table ขนาดกลาง ถ้า workload หนักขึ้น อาจต้องปรับ memory หรือเพิ่ม worker เพื่อให้ล้างข้อมูลทัน
-```
+
 
 #### 7.2 การปรับแต่ง Autovacuum สำหรับประสิทธิภาพ
 ```sql
@@ -688,11 +688,11 @@ ALTER SYSTEM SET autovacuum_work_mem = '512MB';
 
 -- โหลดการตั้งค่าใหม่
 SELECT pg_reload_conf();
-```
+
 ### ผลการทดลอง
 <img width="406" height="113" alt="image" src="https://github.com/user-attachments/assets/9c8641d2-765f-49dd-9ae4-a4902a71c2b1" />
 
-```
+
 รูปผลการทดลองการปรับแต่ง Autovacuum (Capture รวมทั้งหมด 1 รูป)
 ```
 
@@ -767,7 +767,7 @@ FROM performance_results
 ORDER BY test_timestamp DESC;
 ```
 ### ผลการทดลอง
-```
+
 1. รูปผลการทดลอง
 <img width="635" height="66" alt="image" src="https://github.com/user-attachments/assets/be977edb-d828-4ebc-9a3d-5b42c167fa30" />
 
@@ -808,10 +808,10 @@ FROM pg_settings WHERE name = 'maintenance_work_mem';
 SELECT * FROM memory_monitor;
 ```
 ### ผลการทดลอง
-```
-รูปผลการทดลอง<img width="669" height="129" alt="image" src="https://github.com/user-attachments/assets/a8fd097b-80de-454a-84c3-90566ae89971" />
 
-```
+รูปผลการทดลอง
+<img width="669" height="129" alt="image" src="https://github.com/user-attachments/assets/a8fd097b-80de-454a-84c3-90566ae89971" />
+
 
 ### Step 10: การจำลอง Load Testing
 
@@ -858,11 +858,11 @@ CREATE INDEX idx_orders_product_id ON load_test_orders(product_id);
 CREATE INDEX idx_orders_date ON load_test_orders(order_date);
 ```
 ### ผลการทดลอง
-```
+
 รูปผลการทดลอง การสร้าง FUNCTION และ INDEX
 <img width="306" height="293" alt="image" src="https://github.com/user-attachments/assets/c32b902a-e9af-4e38-81fc-1163a0b384df" />
 
-```
+
 
 #### 10.2 การทดสอบ Query Performance
 ```sql
@@ -1035,13 +1035,13 @@ $$ LANGUAGE plpgsql;
 -- รัน load test ทดสอบเบาๆ
 SELECT * FROM simulate_oltp_workload(25);
 
-```
+
 ### ผลการทดลอง
-```
+
 รูปผลการทดลอง
 <img width="661" height="136" alt="image" src="https://github.com/user-attachments/assets/9dba842b-2a86-463c-b5b5-976fab619ca7" />
 
-```
+
 -- ทดสอบปานกลาง  
 SELECT * FROM simulate_oltp_workload(100);
 ### ผลการทดลอง
@@ -1058,11 +1058,11 @@ UPDATE และ DELETE ใช้เวลานาน → อาจต้อง
 -- ทดสอบหนักขึ้น เครื่องใครไม่ไหวผ่านก่อน หรือเปลี่ยนค่า 500 เป็น 200 :)
 SELECT * FROM simulate_oltp_workload(500);
 ### ผลการทดลอง
-```
+
 รูปผลการทดลอง
 <img width="652" height="159" alt="image" src="https://github.com/user-attachments/assets/3ac0dd5b-0953-454b-9112-a6eb3e088b93" />
 
-```
+
 
 ### Step 11: การเปรียบเทียบประสิทธิภาพ
 
@@ -1255,11 +1255,11 @@ $$ LANGUAGE plpgsql;
 SELECT * FROM run_benchmark_suite();
 ```
 ### ผลการทดลอง
-```
+
 รูปผลการทดลอง
 <img width="670" height="177" alt="image" src="https://github.com/user-attachments/assets/29931089-c85e-442b-984a-3d571df2402c" />
 
-```
+
 
 -- ดูผลการทดสอบ
 SELECT 
@@ -1274,9 +1274,9 @@ FROM benchmark_results
 ORDER BY test_timestamp DESC;
 ```
 ### ผลการทดลอง
-```
+
 รูปผลการทดลอง
-```
+
 
 ### Step 12: การจัดการ Configuration แบบ Advanced
 
@@ -1559,12 +1559,11 @@ WHERE heap_blks_read + heap_blks_hit > 0
 ORDER BY hit_ratio;
 ```
 ### ผลการทดลอง
-```
+
 รูปผลการทดลอง
 <img width="608" height="205" alt="image" src="https://github.com/user-attachments/assets/d60ae378-4137-4645-a0d9-44a43a3fc4fb" />
 
 
-```
 
 ### การคำนวณ Memory Requirements
 
