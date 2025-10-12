@@ -404,11 +404,11 @@ WHERE name IN (
 ORDER BY name;
 ```
 ### ผลการทดลอง
-```
+
 รูปผลการลัพธ์การตั้งค่า
 <img width="1351" height="166" alt="image" src="https://github.com/user-attachments/assets/e7e1cb42-8995-4365-ab3f-1f3406cac821" />
 
-```
+
 
 ### Step 5: การสร้างและทดสอบ Workload
 
