@@ -595,8 +595,8 @@ ORDER BY heap_blks_read + heap_blks_hit DESC;
 ### ผลการทดลอง
 ```
 1. รูปผลการทดลอง
-<img width="781" height="68" alt="image" src="https://github.com/user-attachments/assets/b64e928b-d622-4dae-8912-2371cf09e1e7" />
 
+<img width="781" height="68" alt="image" src="https://github.com/user-attachments/assets/b64e928b-d622-4dae-8912-2371cf09e1e7" />
 2. อธิบายผลลัพธ์ที่ได้
 ```
 #### 6.3 ดู Buffer Hit Ratio ทั้งระบบ
@@ -1047,9 +1047,9 @@ SELECT * FROM simulate_oltp_workload(100);
 ### ผลการทดลอง
 ```
 1. รูปผลการทดลอง
-2. <img width="659" height="129" alt="image" src="https://github.com/user-attachments/assets/6c486d21-c820-406b-987a-d8a1bde28c80" />
+ <img width="659" height="129" alt="image" src="https://github.com/user-attachments/assets/6c486d21-c820-406b-987a-d8a1bde28c80" />
 
-3. อธิบายผลการทดลอง การ SELECT , INSERT, UPDATE, DELETE เป็นอย่างไร
+2. อธิบายผลการทดลอง การ SELECT , INSERT, UPDATE, DELETE เป็นอย่างไร
  SELECT และ INSERT ทำงานเร็ว
 
 UPDATE และ DELETE ใช้เวลานาน → อาจต้องปรับ index หรือ logic ให้เบาลง
