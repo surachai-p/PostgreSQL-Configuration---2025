@@ -570,9 +570,8 @@ FROM get_memory_usage();
 ### ผลการทดลอง
 
 รูปผลการทดลอง
-ใช้ memory น้อยมากเมื่อเทียบกับ 2GB
+<img width="787" height="234" alt="image" src="https://github.com/user-attachments/assets/89f87ac1-acc3-4d86-b99f-2d289164d420" />
 
-maintenance_work_mem กับ shared_buffers ใช้เยอะสุด
 
 
 ```
