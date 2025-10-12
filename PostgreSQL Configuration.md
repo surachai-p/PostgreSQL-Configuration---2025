@@ -217,7 +217,6 @@ SHOW hba_file;
 SHOW data_directory;
 
 ### บันทึกผลการทดลอง
-
 <img width="1906" height="1049" alt="image" src="https://github.com/user-attachments/assets/8145a831-2983-43d3-ae65-7e7859031f96" />
 
 1. ตำแหน่งที่อยู่ของไฟล์ configuration อยู่ที่ตำแหน่งใด
@@ -240,7 +239,7 @@ WHERE name IN (
 ### บันทึกผลการทดลอง
 ```
 บันทึกรูปผลของ configuration ทั้ง 6 ค่า 
-```\
+
 <img width="1533" height="496" alt="image" src="https://github.com/user-attachments/assets/168a53aa-7186-4aa0-8387-fe3e3394a1a8" />
 
 
