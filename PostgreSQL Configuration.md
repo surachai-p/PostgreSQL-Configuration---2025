@@ -596,6 +596,8 @@ ORDER BY heap_blks_read + heap_blks_hit DESC;
 ### ผลการทดลอง
 ```
 1. รูปผลการทดลอง
+<img width="781" height="68" alt="image" src="https://github.com/user-attachments/assets/b64e928b-d622-4dae-8912-2371cf09e1e7" />
+
 2. อธิบายผลลัพธ์ที่ได้
 ```
 #### 6.3 ดู Buffer Hit Ratio ทั้งระบบ
