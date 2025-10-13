@@ -1595,44 +1595,35 @@ Estimated Usage = 2GB + (32MB × 100 × 0.5) + 512MB + 64MB
 
 ## คำถามท้ายการทดลอง
 1. หน่วยความจำใดบ้างที่เป็น shared memory และมีหลักในการตั้งค่าอย่างไร
-   shared_buffers, wal_buffers, temp_buffers
+   shared_buffers, wal_buffers, temp_buffers ตั้งประมาณ 25–40% ของ RAM
 
-ตั้งประมาณ 25–40% ของ RAM
 2. Work memory และ maintenance work memory คืออะไร มีหลักการในการกำหนดค่าอย่างไร
 work_mem: ใช้ตอน sort/join
-
 maintenance_work_mem: ใช้ตอน vacuum/index
-
 ตั้งไม่ให้รวมเกิน RAM
+
 3. หากมี RAM 16GB และต้องการกำหนด connection = 200 ควรกำหนดค่า work memory และ maintenance work memory อย่างไร
 shared_buffers = 4GB
-
 work_mem = 16MB → รวม ~3.2GB
-
 maintenance_work_mem = 512MB
+
 4. ไฟล์ postgresql.conf และ postgresql.auto.conf  มีความสัมพันธ์กันอย่างไร
 auto.conf ถูกสร้างจาก ALTER SYSTEM
-
 ถ้าค่าซ้ำกัน → ใช้ auto.conf เป็นหลัก
+
 5. Buffer hit ratio คืออะไร
 เปอร์เซ็นต์ที่อ่านข้อมูลจาก cache แทน disk
-
 ยิ่งใกล้ 100% ยิ่งเร็ว
+
 6. แสดงผลการคำนวณ การกำหนดค่าหน่วยความจำต่าง ๆ โดยอ้างอิงเครื่องของตนเอง
 shared_buffers = 4GB
-
 work_mem = 16MB
-
 maintenance_work_mem = 512MB
-
 effective_cache_size = 8GB
+
 7. การสแกนของฐานข้อมูล PostgreSQL มีกี่แบบอะไรบ้าง เปรียบเทียบการสแกนแต่ละแบบ
 Seq Scan: อ่านทุกแถว (ช้า)
-
 Index Scan: ใช้ index (เร็ว)
-
 Bitmap Scan: ใช้หลาย index (กลาง)
-
 Tid Scan: เข้าถึงแถวตรง ๆ (เร็วมาก)
-
 Parallel Scan: ใช้หลาย core (เร็วสำหรับ table ใหญ่)
