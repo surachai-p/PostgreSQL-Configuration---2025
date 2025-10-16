@@ -190,8 +190,12 @@ docker exec postgres-config df -h
 ### บันทึกผลการทดลอง
 ```
 1. อธิบายหน้าที่คำสั่ง docker exec postgres-config free, docker exec postgres-config df
+- ใช้ดูปริมาณหน่วยความจำ ที่ใช้งานภายในคอนเทนเนอร์
+- ใช้ดูการใช้พื้นที่ดิสก์ภายในคอนเทนเนอร์
 2. option -h ในคำสั่งมีผลอย่างไร
+- แสดงผลขนาดหน่วยความจำหรือพื้นที่ดิสก์ในรูปแบบที่อ่านง่าย
 3. docker exec postgres-config nproc  แสดงค่าผลลัพธ์อย่างไร
+- แสดงจำนวน หน่วยประมวลผล ที่คอนเทนเนอร์สามารถใช้งานได้ เช่น 2
 ```
 #### 1.2 เชื่อมต่อและตรวจสอบสถานะปัจจุบัน
 ```bash
@@ -210,7 +214,9 @@ SHOW data_directory;
 ### บันทึกผลการทดลอง
 ```
 1. ตำแหน่งที่อยู่ของไฟล์ configuration อยู่ที่ตำแหน่งใด
+   - /var/lib/postgresql/18/docker/postgresql.conf
 2. ตำแหน่งที่อยู่ของไฟล์ data อยู่ที่ตำแหน่งใด
+   - /var/lib/postgresql/18/docker
 ```
 -- ตรวจสอบการตั้งค่าปัจจุบัน
 SELECT name, setting, unit, category, short_desc 
@@ -221,9 +227,13 @@ WHERE name IN (
 );
 ```
 ### บันทึกผลการทดลอง
-```
-บันทึกรูปผลของ configuration ทั้ง 6 ค่า 
-```
+
+บันทึกรูปผลของ configuration ทั้ง 6 ค่า
+<img width="1400" height="445" alt="pos1" src="https://github.com/user-attachments/assets/31f8bee9-17c7-452d-b795-e0adaf41991b" />
+
+
+
+
 
 ### Step 2: การปรับแต่งพารามิเตอร์แบบค่อยเป็นค่อยไป
 
@@ -234,11 +244,21 @@ SELECT name, setting, unit, source, pending_restart
 FROM pg_settings 
 WHERE name = 'shared_buffers';
 
-### ผลการทดลอง
 ```
+
+
+### ผลการทดลอง
 1.รูปผลการรันคำสั่ง
+
+<img width="717" height="173" alt="pos2" src="https://github.com/user-attachments/assets/ff41dc37-d02e-44f2-bf02-76c224bbbdb5" />
+
 2. ค่า  shared_buffers มีการกำหนดค่าไว้เท่าไหร่ (ใช้ setting X unit)
+- 16384 × 8KB = 131,072 KB
+
 3. ค่า  pending_restart ในผลการทดลองมีค่าเป็นอย่างไร และมีความหมายอย่างไร
+  - f
+
+
 ```
 -- คำนวณและตั้งค่าใหม่
 -- สำหรับระบบ 2GB: 512MB (25%)
@@ -255,11 +275,16 @@ WHERE name = 'shared_buffers';
 docker exec -it -u postgres postgres-config pg_ctl restart -D /var/lib/postgresql/data -m fast
 
 ### ผลการทดลอง
-```
-รูปผลการเปลี่ยนแปลงค่า pending_restart
-รูปหลังจาก restart postgres
 
-```
+รูปผลการเปลี่ยนแปลงค่า pending_restart
+<img width="717" height="173" alt="pos2" src="https://github.com/user-attachments/assets/dca83f1c-42eb-478b-9389-b07862926aed" />
+
+
+รูปหลังจาก restart postgres
+<img width="766" height="303" alt="pos4" src="https://github.com/user-attachments/assets/42dfb779-a8e9-452d-85ed-bcbc2d7480d0" />
+
+
+
 
 #### 2.2 ปรับแต่ง Work Memory (ไม่ต้อง restart)
 ```sql
@@ -280,9 +305,12 @@ FROM pg_settings
 WHERE name = 'work_mem';
 ```
 ### ผลการทดลอง
-```
+
 รูปผลการเปลี่ยนแปลงค่า work_mem
-```
+<img width="503" height="172" alt="workmem" src="https://github.com/user-attachments/assets/4d3ec397-aa35-4d75-a0b3-2e058ccf4b66" />
+
+
+
 
 #### 3.3 ปรับแต่ง Maintenance Work Memory
 ```sql
@@ -297,9 +325,12 @@ SELECT pg_reload_conf();
 SHOW maintenance_work_mem;
 ```
 ### ผลการทดลอง
-```
+
 รูปผลการเปลี่ยนแปลงค่า maintenance_work_mem
-```
+<img width="432" height="132" alt="main" src="https://github.com/user-attachments/assets/38ac2a66-4e76-447f-ac06-0d979d9f5c83" />
+
+
+
 
 #### 3.4 ปรับแต่ง WAL Buffers
 ```sql
@@ -322,9 +353,13 @@ docker exec -it postgres-config psql -U postgres
 SHOW wal_buffers;
 ```
 ### ผลการทดลอง
-```
+
 รูปผลการเปลี่ยนแปลงค่า wal_buffers
-```
+
+<img width="370" height="130" alt="wal" src="https://github.com/user-attachments/assets/351e667c-5c3e-48a8-ac9d-7ba445ecc41c" />
+
+
+
 
 #### 3.5 ปรับแต่ง Effective Cache Size
 ```sql
@@ -339,9 +374,12 @@ SELECT pg_reload_conf();
 SHOW effective_cache_size;
 ```
 ### ผลการทดลอง
-```
+
 รูปผลการเปลี่ยนแปลงค่า effective_cache_size
-```
+
+<img width="470" height="142" alt="effective" src="https://github.com/user-attachments/assets/eabbecac-54a2-4326-9210-fe32c8a617c7" />
+
+
 
 ### Step 4: ตรวจสอบผล
 
@@ -368,9 +406,12 @@ WHERE name IN (
 ORDER BY name;
 ```
 ### ผลการทดลอง
-```
+
 รูปผลการลัพธ์การตั้งค่า
-```
+
+<img width="1390" height="376" alt="ผล" src="https://github.com/user-attachments/assets/0d76badc-6b88-48c7-8ada-0a9e882265f6" />
+
+
 
 ### Step 5: การสร้างและทดสอบ Workload
 
@@ -412,11 +453,20 @@ ORDER BY data
 LIMIT 1000;
 ```
 ### ผลการทดลอง
-```
-1. คำสั่ง EXPLAIN(ANALYZE,BUFFERS) คืออะไร 
+
+
+1. คำสั่ง EXPLAIN(ANALYZE,BUFFERS) คืออะไร
+  - ใช้เพื่อวิเคราะห์และแสดง แผนการทำงานของคำสั่ง SQLจริงพร้อมเวลาการทำงาน ANALYZE และการใช้หน่วยความจำ buffer เพื่อดูประสิทธิภาพของคำสั่ง
 2. รูปผลการรัน
+
+<img width="1918" height="1078" alt="test1" src="https://github.com/user-attachments/assets/ffccb2ef-3cd5-4200-8f45-44d9dacf9373" />
+
+
+
 3. อธิบายผลลัพธ์ที่ได้
-```
+ใช้ การอ่านข้อมูลแบบขนานและ จัดเรียงข้อมูลใช้เวลา รวม ~1 วินาที โดยมีการเข้าถึง buffer ในหน่วยความจำ 5,135 ครั้ง
+
+
 ```sql
 -- ทดสอบ Hash operation
 EXPLAIN (ANALYZE, BUFFERS)
@@ -428,11 +478,19 @@ LIMIT 100;
 ```
 
 ### ผลการทดลอง
-```
+
+
 1. รูปผลการรัน
-2. อธิบายผลลัพธ์ที่ได้ 
+<img width="1406" height="442" alt="test2" src="https://github.com/user-attachments/assets/44acb02f-95be-4927-8c90-e9f1cde2a4b5" />
+
+
+2. อธิบายผลลัพธ์ที่ได้
+คำสั่งนี้ดึงข้อมูลกลุ่มของ number ที่มีค่าซ้ำ (count > 1) โดยใช้เวลา ≈ 76 ms มีการเข้าถึง buffer เพียง 6 ครั้ง แสดงว่าทำงานรวดเร็วและใช้หน่วยความจำไม่มาก
+
 3. การสแกนเป็นแบบใด เกิดจากเหตุผลใด
-```
+เป็น Index Only Scan เพราะ PostgreSQL ใช้เฉพาะข้อมูลจาก ดัชนีโดยไม่ต้องอ่านข้อมูลจากตารางทำให้ประมวลผลเร็ว
+
+
 #### 5.3 การทดสอบ Maintenance Work Memory
 ```sql
 -- ทดสอบ CREATE INDEX (จะใช้ maintenance_work_mem)
@@ -447,10 +505,16 @@ DELETE FROM large_table WHERE id % 10 = 0;
 VACUUM (ANALYZE, VERBOSE) large_table;
 ```
 ### ผลการทดลอง
-```
+
 1. รูปผลการทดลอง จากคำสั่ง VACUUM (ANALYZE, VERBOSE) large_table;
+<img width="1421" height="822" alt="vacuum" src="https://github.com/user-attachments/assets/62178178-fcd3-4ce2-a9b4-4b5b7569e4c6" />
+
+
+
 2. อธิบายผลลัพธ์ที่ได้
-```
+- ทำการ ล้างข้อมูลที่ไม่ใช้แล้วและ ปรับปรุงสถิติของตาราง เพื่อให้การ Query เร็วขึ้น
+
+
 ### Step 6: การติดตาม Memory Usage
 
 #### 6.1 สร้างฟังก์ชันติดตาม Memory
@@ -491,9 +555,12 @@ SELECT
 FROM get_memory_usage();
 ```
 ### ผลการทดลอง
-```
+
 รูปผลการทดลอง
-```
+<img width="828" height="337" alt="mem" src="https://github.com/user-attachments/assets/698cb710-ad91-4a1d-ace9-c96e645b71ea" />
+
+
+
 
 #### 6.2 การติดตาม Buffer Hit Ratio
 ```sql
@@ -512,10 +579,21 @@ WHERE heap_blks_read + heap_blks_hit > 0
 ORDER BY heap_blks_read + heap_blks_hit DESC;
 ```
 ### ผลการทดลอง
-```
+
+
+
 1. รูปผลการทดลอง
+
+<img width="982" height="411" alt="Buffer" src="https://github.com/user-attachments/assets/affcca09-4a54-44b1-ab12-81f19034ede2" />
+
+
+
 2. อธิบายผลลัพธ์ที่ได้
-```
+ยิ่งค่า hit_ratio_percent สูงแปลว่าฐานข้อมูลทำงานได้เร็วและมีการใช้หน่วยความจำ cache ได้มีประสิทธิภาพดี
+
+
+
+
 #### 6.3 ดู Buffer Hit Ratio ทั้งระบบ
 ```sql
 SELECT datname,
@@ -526,10 +604,18 @@ FROM pg_stat_database
 WHERE datname = current_database();
 ```
 ### ผลการทดลอง
-```
+
 1. รูปผลการทดลอง
+<img width="953" height="243" alt="image" src="https://github.com/user-attachments/assets/3eee393b-e9b3-4105-9348-c08b03ab3744" />
+
+
+
+
 2. อธิบายผลลัพธ์ที่ได้
-```
+  - อ่านข้อมูลจากดิสก์เพียง 3,481 ครั้ง แต่ดึงจากหน่วยความจำ (cache) ถึง 4,051,198 ครั้ง มีค่า hit ratio = 99.91%
+
+
+
 
 #### 6.4 ดู Table ที่มี Disk I/O มาก
 ```sql
@@ -547,10 +633,17 @@ ORDER BY heap_blks_read DESC
 LIMIT 10;
 ```
 ### ผลการทดลอง
-```
+
 1. รูปผลการทดลอง
+<img width="1101" height="352" alt="image" src="https://github.com/user-attachments/assets/ea376eb3-b2c6-45d1-98a4-7a8f1d8dc50e" />
+
+
+
 2. อธิบายผลลัพธ์ที่ได้
-```
+  - ผลลัพธ์แสดง 10 ตารางที่เข้าถึงข้อมูลจากดิสก์มากที่สุด พร้อมบอกขนาดและอัตราการใช้หน่วยความจำ เพื่อช่วยวิเคราะห์ว่าตารางใดควรปรับจูนหรือเพิ่ม cache เพื่อเพิ่มประสิทธิภาพ
+
+
+
 ### Step 7: การปรับแต่ง Autovacuum
 
 #### 7.1 ทำความเข้าใจ Autovacuum Parameters
@@ -562,10 +655,25 @@ WHERE name LIKE '%autovacuum%'
 ORDER BY name;
 ```
 ### ผลการทดลอง
-```
+
 1. รูปผลการทดลอง
+<img width="1390" height="518" alt="image" src="https://github.com/user-attachments/assets/75891ad0-d7d0-456c-a29e-8115508d7d18" />
+
+
+
+
 2. อธิบายค่าต่าง ๆ ที่มีความสำคัญ
-```
+   
+   1.autovacuum = on เปิดใช้งานระบบทำความสะอาดอัตโนมัติของ PostgreSQL ✅
+   
+   2.autovacuum_naptime = 60s  ระบบจะตรวจสอบทุก 60 วินาทีว่ามีตารางไหนต้อง vacuum
+   
+   3.autovacuum_vacuum_scale_factor = 0.2  ถ้ามีข้อมูลเปลี่ยนแปลงเกิน 20% ของตาราง จะเริ่ม vacuum
+   
+   4.autovacuum_analyze_scale_factor = 0.1  ถ้ามีข้อมูลเปลี่ยนเกิน 10% จะเริ่มวิเคราะห์ (ANALYZE) เพื่ออัปเดตสถิติการ query
+
+
+
 
 #### 7.2 การปรับแต่ง Autovacuum สำหรับประสิทธิภาพ
 ```sql
@@ -592,9 +700,12 @@ ALTER SYSTEM SET autovacuum_work_mem = '512MB';
 SELECT pg_reload_conf();
 ```
 ### ผลการทดลอง
-```
+
 รูปผลการทดลองการปรับแต่ง Autovacuum (Capture รวมทั้งหมด 1 รูป)
-```
+
+<img width="912" height="682" alt="image" src="https://github.com/user-attachments/assets/99154feb-b25a-4321-a93b-577d9c56663d" />
+
+
 
 ### Step 8: Performance Testing และ Benchmarking
 
@@ -667,10 +778,21 @@ FROM performance_results
 ORDER BY test_timestamp DESC;
 ```
 ### ผลการทดลอง
-```
+
+
 1. รูปผลการทดลอง
+<img width="831" height="297" alt="image" src="https://github.com/user-attachments/assets/a7621e90-6f33-4875-8485-863f2f2c3870" />
+
+
+
+
 2. อธิบายผลลัพธ์ที่ได้
-```
+  - aggregation ใช้เวลาเฉลี่ย 2652 ms
+
+    large_sort ใช้เวลาเฉลี่ย 349 ms
+
+    ทั้งสองแบบอยู่ในโหมดการตั้งค่าเดียวกันคือ optimized
+
 
 
 ### Step 9: การ Monitoring และ Alerting
@@ -704,9 +826,13 @@ FROM pg_settings WHERE name = 'maintenance_work_mem';
 SELECT * FROM memory_monitor;
 ```
 ### ผลการทดลอง
-```
+
 รูปผลการทดลอง
-```
+<img width="786" height="187" alt="image" src="https://github.com/user-attachments/assets/5bf2c212-aefb-4ff4-b3c8-5a8f80ab13c7" />
+
+
+
+
 
 ### Step 10: การจำลอง Load Testing
 
@@ -753,9 +879,16 @@ CREATE INDEX idx_orders_product_id ON load_test_orders(product_id);
 CREATE INDEX idx_orders_date ON load_test_orders(order_date);
 ```
 ### ผลการทดลอง
-```
+
 รูปผลการทดลอง การสร้าง FUNCTION และ INDEX
-```
+<img width="1358" height="801" alt="image" src="https://github.com/user-attachments/assets/e8959157-a328-4f84-8c07-16493a67e2ee" />
+
+<img width="1378" height="764" alt="image" src="https://github.com/user-attachments/assets/b45ac883-7796-470b-951f-8e8dedb0726a" />
+
+
+
+
+
 
 #### 10.2 การทดสอบ Query Performance
 ```sql
@@ -928,18 +1061,37 @@ $$ LANGUAGE plpgsql;
 -- รัน load test ทดสอบเบาๆ
 SELECT * FROM simulate_oltp_workload(25);
 
-```
-### ผลการทดลอง
-```
+
+### ผลการทดลองเบาๆ
+
 รูปผลการทดลอง
-```
+
+<img width="1114" height="238" alt="image" src="https://github.com/user-attachments/assets/c9a05b11-5884-4562-afdd-7104c961e0ae" />
+
+
+
+
 -- ทดสอบปานกลาง  
 SELECT * FROM simulate_oltp_workload(100);
-### ผลการทดลอง
-```
+### ผลการทดลองปานกลาง
+
 1. รูปผลการทดลอง
+<img width="986" height="279" alt="image" src="https://github.com/user-attachments/assets/c4dd6134-fcde-4ef5-af77-357f61830d0d" />
+
+
+
 2. อธิบายผลการทดลอง การ SELECT , INSERT, UPDATE, DELETE เป็นอย่างไร 
-```
+
+  1.SELECT = อ่านข้อมูลจากหลายตารางพร้อมเงื่อนไข ใช้เวลาปานกลาง
+
+  2.NSERT = เพิ่มข้อมูลใหม่ลงตาราง ใช้เวลาน้อยสุด ทำงานเร็วสุด
+
+  3.UPDATE = แก้ไขข้อมูลเดิม ต้องค้นหาก่อนอัปเดต ใช้เวลามากกว่า INSERT
+
+  4.DELETE = ปลี่ยนสถานะข้อมูลโดยไม่ลบจริง ใช้เวลาพอ ๆ กับ UPDATE
+
+
+
 
 -- ทดสอบหนักขึ้น เครื่องใครไม่ไหวผ่านก่อน หรือเปลี่ยนค่า 500 เป็น 200 :)
 SELECT * FROM simulate_oltp_workload(500);
@@ -1139,10 +1291,15 @@ $$ LANGUAGE plpgsql;
 SELECT * FROM run_benchmark_suite();
 ```
 ### ผลการทดลอง
-```
-รูปผลการทดลอง
-```
 
+รูปผลการทดลอง
+<img width="943" height="660" alt="image" src="https://github.com/user-attachments/assets/5be749c4-d564-4bdb-bbca-c0c5ab3ba7a2" />
+
+
+
+
+
+```
 -- ดูผลการทดสอบ
 SELECT 
     config_name,
@@ -1156,9 +1313,13 @@ FROM benchmark_results
 ORDER BY test_timestamp DESC;
 ```
 ### ผลการทดลอง
-```
+
 รูปผลการทดลอง
-```
+<img width="1104" height="312" alt="image" src="https://github.com/user-attachments/assets/53fcd990-3882-43b5-a315-69b0d34807db" />
+
+
+
+
 
 ### Step 12: การจัดการ Configuration แบบ Advanced
 
@@ -1421,11 +1582,18 @@ $$ LANGUAGE plpgsql;
 
 -- ใช้งาน auto-tuning
 SELECT auto_tune_memory();
-```
+
 ### ผลการทดลอง
-```
+
 รูปผลการทดลอง
-```
+
+<img width="712" height="479" alt="image" src="https://github.com/user-attachments/assets/5579cb4a-7729-4a49-b1ee-1a9040b4e39c" />
+
+
+
+
+
+
 ```sql
 -- ดูการเปลี่ยนแปลง buffer hit ratio
 SELECT 
@@ -1438,9 +1606,14 @@ WHERE heap_blks_read + heap_blks_hit > 0
 ORDER BY hit_ratio;
 ```
 ### ผลการทดลอง
-```
+
 รูปผลการทดลอง
-```
+<img width="1016" height="333" alt="image" src="https://github.com/user-attachments/assets/4ed7a4f5-f8af-47af-938e-3ba6d5e4f154" />
+
+
+
+
+
 
 ### การคำนวณ Memory Requirements
 
@@ -1472,9 +1645,22 @@ Estimated Usage = 2GB + (32MB × 100 × 0.5) + 512MB + 64MB
 
 ## คำถามท้ายการทดลอง
 1. หน่วยความจำใดบ้างที่เป็น shared memory และมีหลักในการตั้งค่าอย่างไร
+  - หน่วยความจำที่ใช้ร่วมกัน เช่น shared_buffers, wal_buffers ใช้เก็บข้อมูลชั่วคราวเพื่อให้เข้าถึงเร็วขึ้น ปกติตั้งประมาณ 25% ของ RAM
+   
 2. Work memory และ maintenance work memory คืออะไร มีหลักการในการกำหนดค่าอย่างไร
+  - work_mem ใช้ตอนประมวลผลคำสั่ง , maintenance_work_mem ใช้ตอนบำรุงระบบ ตั้งค่าให้เหมาะกับจำนวน connection และขนาดงาน
+
 3. หากมี RAM 16GB และต้องการกำหนด connection = 200 ควรกำหนดค่า work memory และ maintenance work memory อย่างไร
+  - ควรตั้ง work_mem = 48MB และ maintenance_work_mem = 1GB เพื่อให้ระบบใช้หน่วยความจำอย่างมีประสิทธิภาพ
+
 4. ไฟล์ postgresql.conf และ postgresql.auto.conf  มีความสัมพันธ์กันอย่างไร
+  - postgresql.conf คือไฟล์หลัก , postgresql.auto.conf คือไฟล์ที่ระบบเขียนให้อัตโนมัติ ถ้าค่าซ้ำกัน ระบบจะใช้ค่าจาก auto.conf ก่อน
+
 5. Buffer hit ratio คืออะไร
+  - คืออัตราการอ่านข้อมูลจากหน่วยความจำแทนดิสก์ ค่ายิ่งสูงยิ่งดีเพราะระบบทำงานเร็วขึ้น
+
 6. แสดงผลการคำนวณ การกำหนดค่าหน่วยความจำต่าง ๆ โดยอ้างอิงเครื่องของตนเอง
+  - shared_buffers = 4GB , work_mem = 48MB , maintenance_work_mem = 1GB , effective_cache_size = 8GB ช่วยให้ระบบใช้ RAM ได้เหมาะสมและประสิทธิภาพดีขึ้น
+
 7. การสแกนของฐานข้อมูล PostgreSQL มีกี่แบบอะไรบ้าง เปรียบเทียบการสแกนแต่ละแบบ
+  - Sequential Scan – อ่านทุกแถว เหมาะกับตารางเล็ก , Index Scan – อ่านผ่านดัชนี เร็วกว่าถ้ามีเงื่อนไข , Bitmap Index Scan – รวมหลายดัชนี เหมาะกับเงื่อนไขซับซ้อน
